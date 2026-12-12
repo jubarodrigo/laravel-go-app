@@ -9,7 +9,7 @@ import (
 func List(r *web.Request) *web.Response {
 	users, err := usersDomain.List(r.Context())
 	if err != nil {
-		return &web.Response{}
+		return web.Fail(err)
 	}
 
 	return web.JSON(users)

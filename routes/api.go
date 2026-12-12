@@ -14,7 +14,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	route.Prefix("/users").Group(func(route *routing.Router) {
 		route.Get("/", users.List)
 		//route.Get("/{user_id}", users.GetUser)
-		//route.Post("/", users.Save)
+		route.Post("/", users.Save)
 	})
 }
 
